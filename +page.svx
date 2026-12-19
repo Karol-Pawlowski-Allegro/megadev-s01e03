@@ -18,12 +18,19 @@ signature: 'megadev-s01e03-4471'
 
 Replace [decision 0001](/kb/decisions/0001-dedupe-by-subject) for date reports. Match reports by cause. The same subject can describe two different failures, even for one tenant.
 
-## Where to file a report
+## Engineering update · 5 October
+
+Engineering closed #4471 with two different outcomes.
+
+- [Parser · fixed](https://github.com/Karol-Pawlowski-Allegro/megadev-s01e03/issues/1) — The parser now reads DD/MM for EU locales.
+- [Hint · won’t fix](https://github.com/Karol-Pawlowski-Allegro/megadev-s01e03/issues/2) — Engineering retired the booking-v3 form.
+
+## How to classify reports from the export
 
 Look up the tenant's locale and booking form. For a day-first locale, use the channel to choose the ticket.
 
-- **Hint** — On the booking-v3 form, the hint asks for MM/DD/YYYY while the field reads DD/MM/YYYY. Show the format the field accepts. For 6 January, the hint should lead the user to enter 06/01/YYYY.
-- **Parser** — For app, email and booking-v2 form reports, the shared parser reads month first. Parse according to the tenant's locale so 07/04/YYYY means 7 April.
+- **Hint** — On the booking-v3 form, the hint asked for MM/DD/YYYY while the field read DD/MM/YYYY. For 6 January, following the hint produced 1 June.
+- **Parser** — For app, email and booking-v2 form reports, the shared parser read month first. It treated 07/04/2026 as 4 July instead of 7 April.
 
 If the tenant is unknown or the locale is not day first, leave the report for manual review. Check the original date and time zone when a report describes a one-day shift. Keep it in its existing count until the shift is reproduced.
 
