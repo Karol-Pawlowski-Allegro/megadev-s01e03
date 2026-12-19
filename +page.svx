@@ -1,0 +1,42 @@
+---
+layout: runbook
+title: '0002 · Split #4471 by date handling cause'
+owner: support desk
+status: proposed
+reviewed: 2026-12-19
+signature: 'megadev-s01e03-4471'
+---
+
+<script>
+  const { signature } = metadata;
+  import CauseTable from '#lib/kb/CauseTable.svelte';
+  import QueueTimeline from '#lib/kb/QueueTimeline.svelte';
+  import RenderStamp from '#lib/kb/RenderStamp.svelte';
+</script>
+
+## Decision
+
+Replace [decision 0001](/kb/decisions/0001-dedupe-by-subject) for date reports. Match reports by cause. The same subject can describe two different failures, even for one tenant.
+
+## Where to file a report
+
+Look up the tenant's locale and booking form. For a day-first locale, use the channel to choose the ticket.
+
+- **Hint** — On the booking-v3 form, the hint asks for MM/DD/YYYY while the field reads DD/MM/YYYY. Show the format the field accepts. For 6 January, the hint should lead the user to enter 06/01/YYYY.
+- **Parser** — For app, email and booking-v2 form reports, the shared parser reads month first. Parse according to the tenant's locale so 07/04/YYYY means 7 April.
+
+If the tenant is unknown or the locale is not day first, leave the report for manual review. Check the original date and time zone when a report describes a one-day shift. Keep it in its existing count until the shift is reproduced.
+
+## Evidence from the October export
+
+Count each report ID once. Intake tags reflect browser settings and can disagree with the tenant. The table shows how the desk originally filed the reports.
+
+<CauseTable ticket={4471} />
+
+## When the reports arrived
+
+The July merge spike includes reports received earlier. Use the received date to track onset and the merge date to track desk activity.
+
+<QueueTimeline ticket={4471} />
+
+<RenderStamp {signature} />
